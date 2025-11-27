@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Konfirmasi Hapus</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; text-align: center; }
+        .box { border: 1px solid #dc3545; padding: 20px; display: inline-block; border-radius: 8px; }
+        button { background: #dc3545; color: white; border: none; padding: 10px 20px; cursor: pointer; }
+        a { text-decoration: none; color: #007bff; margin-left: 15px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2 style="color: #dc3545;">⚠️ Hapus Barang?</h2>
+        <p>Apakah Anda yakin ingin menghapus data gadget ini?</p>
+        
+        <h3>"{{ object.nama_produk }}"</h3>
+        
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Ya, Hapus Permanen</button>
+            <a href="{% url 'gadget-list' %}">Batal</a>
+        </form>
+    </div>
+</body>
+</html>

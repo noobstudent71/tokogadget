@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Detail: {{ object.nama_produk }}</title>
+    <style>
+        body { font-family: sans-serif; padding: 30px; max-width: 800px; margin: auto; }
+        .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .harga { font-size: 24px; color: #28a745; font-weight: bold; }
+        .back-link { text-decoration: none; display: inline-block; margin-bottom: 20px; color: #007bff; }
+        .review-box { background-color: #f9f9f9; padding: 10px; margin-top: 10px; border-left: 4px solid #007bff; }
+        .star { color: orange; }
+    </style>
+</head>
+<body>
+
+    <a href="{% url 'gadget-list' %}" class="back-link">← Kembali ke Daftar</a>
+
+    <div class="card">
+        <small style="color: grey;">Kategori: {{ object.kategori.nama_kategori }}</small>
+        <h1>{{ object.nama_produk }}</h1>
+        <p class="harga">Rp {{ object.harga }}</p>
+        
+        <hr>
+        <h3>Spesifikasi Utama:</h3>
+        <p>{{ object.spesifikasi }}</p>
+        <p>Stok Tersedia: <strong>{{ object.stok }} Unit</strong></p>
+    </div>
+
+    <h3 style="margin-top: 40px;">Ulasan dari Pembeli</h3>
+    
+    {% for review in object.ulasan.all %}
+        <div class="review-box">
+            <strong>{{ review.nama_pelanggan }}</strong> - 
+            <span class="star">★ {{ review.rating }}</span>
+            <p>"{{ review.komentar }}"</p>
+            <small style="color: grey;">{{ review.tanggal_ulasan|date:"d M Y" }}</small>
+        </div>
+    {% empty %}
+        <p><em>Belum ada ulasan untuk produk ini.</em></p>
+    {% endfor %}
+
+</body>
+</html>

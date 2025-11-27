@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Manajemen Inventaris Toko Gadget</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { 
+            background-color: #007bff; color: white; 
+            padding: 5px 10px; text-decoration: none; border-radius: 4px; 
+        }
+        .btn:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <h1>📦 Daftar Stok Manajemen Inventaris Toko Gadget</h1>
+    <p>Berikut adalah daftar gadget yang tersedia di toko kami.</p>
+    
+    <a href="/admin/" style="color: red;">[Masuk ke Halaman Admin]</a>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Kategori</th>
+                <th>Nama Produk & SKU</th>
+                <th>Harga</th>
+                <th>Stok</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for barang in daftar_gadget %}
+            <tr>
+                <td>{{ barang.kategori.nama_kategori }}</td>
+                
+                <td>
+                    <strong>{{ barang.nama_produk }}</strong><br>
+                    <small style="color: grey;">Kode: {{ barang.sku }}</small>
+                </td>
+                
+                <td>Rp {{ barang.harga }}</td>
+                
+                <td>
+                    {% if barang.stok > 0 %}
+                        <span style="color: green;">Tersedia ({{ barang.stok }})</span>
+                    {% else %}
+                        <span style="color: red;">Habis</span>
+                    {% endif %}
+                </td>
+                
+                <td>
+                    <a href="{% url 'gadget-detail' barang.pk %}" class="btn">Lihat Detail</a>
+                    <a href="{% url 'gadget-update' barang.pk %}" class="btn" style="background-color: #ffc107; color: black;">Edit</a>
+                    <a href="{% url 'gadget-delete' barang.pk %}" class="btn" style="background-color: #dc3545;">Hapus</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center;">
+                    <em>Belum ada data barang. Silakan input di menu Admin.</em>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
